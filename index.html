@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TNPSC Practice MCQ – Quiz with Answers</title>
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --card: #111827; /* gray-900 */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e5e7eb; /* gray-200 */
+      --accent: #22c55e; /* green-500 */
+      --accent-2: #3b82f6; /* blue-500 */
+      --wrong: #ef4444; /* red-500 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, #1f2937, transparent),
+                  radial-gradient(900px 400px at 120% 10%, #0b1220, transparent),
+                  var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 980px; margin: 40px auto; padding: 24px; 
+    }
+    header {
+      text-align: center; margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(22px, 4vw, 36px); margin: 0 0 10px; }
+    p.lead { color: var(--muted); margin: 0; }.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+  border: 1px solid rgba(148,163,184,.15);
+  border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+}
+
+.controls {
+  display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 24px;
+}
+button {
+  border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer; font-weight: 600;
+  background: var(--accent-2); color: white; box-shadow: var(--shadow);
+}
+button.secondary { background: transparent; color: var(--text); border: 1px solid rgba(148,163,184,.25); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+.question {
+  border: 1px solid rgba(148,163,184,.18);
+  border-radius: 14px; padding: 16px; margin: 14px 0; background: rgba(17, 24, 39, .6);
+}
+.qid { font-weight: 700; color: var(--muted); }
+.qtext { margin: 6px 0 10px; line-height: 1.4; }
+
+.options { display: grid; gap: 8px; }
+.option {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px;
+  padding: 10px; border-radius: 12px; border: 1px solid rgba(148,163,184,.2);
+  background: rgba(255,255,255,.02);
+}
+.option.correct { border-color: rgba(34,197,94,.75); box-shadow: 0 0 0 2px rgba(34,197,94,.25) inset; }
+.option.wrong   { border-color: rgba(239,68,68,.75); box-shadow: 0 0 0 2px rgba(239,68,68,.18) inset; }
+
+.explanation { margin-top: 8px; color: var(--muted); display: none; }
+.explanation.show { display: block; }
+
+.score {
+  font-size: 18px; font-weight: 700; background: linear-gradient(90deg, rgba(59,130,246,.25), rgba(34,197,94,.25));
+  border: 1px solid rgba(148,163,184,.25); padding: 12px 16px; border-radius: 12px; display: inline-block;
+}
+.footer-note { color: var(--muted); margin-top: 16px; font-size: 14px; }
+.tag { font-size: 12px; opacity: .8; border: 1px dashed rgba(148,163,184,.35); padding: 2px 8px; border-radius: 999px; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>TNPSC Practice MCQ – 20 Questions</h1>
+      <p class="lead">General Studies • Aptitude • Tamil Nadu & Indian Polity • History • Geography • Economy</p>
+    </header><div class="controls">
+  <button id="checkBtn">Check Answers</button>
+  <button id="showExplainBtn" class="secondary">Toggle Explanations</button>
+  <button id="resetBtn" class="secondary">Reset</button>
+  <span id="score" class="score" aria-live="polite">Score: 0 / 20</span>
+</div>
+
+<div id="quiz" class="card"></div>
+
+<p class="footer-note">Tip: Attempt all questions, then click <strong>Check Answers</strong>. Toggle explanations to learn the concepts.</p>
+
+  </div>  <script>
+    const data = [
+      { id: "q1", tag: "Polity", q: "The Directive Principles of State Policy (DPSP) in the Indian Constitution are", options: [
+          "Justiciable and enforceable by courts",
+          "Non-justiciable but fundamental in governance",
+          "Justiciable only in emergency",
+          "Legally binding on citizens but not the State"
+        ], answer: 1, explain: "DPSPs (Part IV) are non-justiciable but guide the State in governance (Art. 37)." },
+
+      { id: "q2", tag: "History", q: "Who founded the Chola empire’s imperial line that began the 'Medieval Chola' period?", options: [
+          "Rajaraja I",
+          "Vijayalaya Chola",
+          "Rajaraja II",
+          "Kulothunga I"
+        ], answer: 1, explain: "Vijayalaya Chola (9th century CE) captured Thanjavur and laid the base of the imperial Cholas." },
+
+      { id: "q3", tag: "Economy", q: "'Liquidity trap' is a situation where", options: [
+          "Investment is highly sensitive to interest rates",
+          "Monetary policy becomes ineffective as interest rates are near zero",
+          "High inflation coexists with high growth",
+          "Banks face a sudden run on deposits"
+        ], answer: 1, explain: "In a liquidity trap, demand for money is infinitely elastic at very low rates; monetary expansion doesn’t lower rates further." },
+
+      { id: "q4", tag: "Aptitude", q: "Simple interest on ₹10,000 at 8% per annum for 2 years is", options: [
+          "₹1,600",
+          "₹800",
+          "₹2,000",
+          "₹1,800"
+        ], answer: 0, explain: "SI = (P × R × T)/100 = (10000×8×2)/100 = ₹1600." },
+
+      { id: "q5", tag: "Geography", q: "The retreating monsoon over Tamil Nadu occurs during", options: [
+          "December–January",
+          "October–November",
+          "June–July",
+          "March–April"
+        ], answer: 1, explain: "North-East monsoon (retreating) brings rain mainly in October–November to Tamil Nadu." },
+
+      { id: "q6", tag: "Polity", q: "The Finance Commission is constituted under Article", options: [
+          "312",
+          "280",
+          "110",
+          "324"
+        ], answer: 1, explain: "Article 280 provides for a Finance Commission to recommend distribution of revenues between Union and States." },
+
+      { id: "q7", tag: "History", q: "Vellore Mutiny (1806) was primarily caused by", options: [
+          "High land revenue demand",
+          "Religious grievances over dress code orders",
+          "Abolition of Sati",
+          "Introduction of English education"
+        ], answer: 1, explain: "New dress regulations offending religious sentiments triggered the uprising among sepoys at Vellore." },
+
+      { id: "q8", tag: "Economy", q: "Which is NOT a direct tax in India?", options: [
+          "Income Tax",
+          "Corporate Tax",
+          "GST on goods",
+          "Securities Transaction Tax"
+        ], answer: 2, explain: "GST is an indirect tax levied on supply of goods/services; others are direct." },
+
+      { id: "q9", tag: "Aptitude", q: "If a number is increased by 20% and then decreased by 20%, the net change is", options: [
+          "No change",
+          "Increase of 4%",
+          "Decrease of 4%",
+          "Decrease of 40%"
+        ], answer: 2, explain: "Take 100 → 120 → 96. Net −4%." },
+
+      { id: "q10", tag: "Geography", q: "The 'Rain Shadow' region in Tamil Nadu largely affects", options: [
+          "The Nilgiris eastward",
+          "The Western Ghats westward",
+          "The Coromandel coast",
+          "The Cauvery delta"
+        ], answer: 0, explain: "Eastern leeward side of Western Ghats (e.g., Coimbatore, Erode, Tiruppur) lies in rain shadow." },
+
+      { id: "q11", tag: "Polity", q: "Right to Education (RTE) became a Fundamental Right via", options: [
+          "42nd Amendment",
+          "73rd Amendment",
+          "86th Amendment",
+          "97th Amendment"
+        ], answer: 2, explain: "86th Constitutional Amendment inserted Article 21A making free and compulsory education a Fundamental Right." },
+
+      { id: "q12", tag: "History", q: "Who authored 'Arthashastra'?", options: [
+          "Kalidasa",
+          "Kautilya (Chanakya)",
+          "Bhasa",
+          "Patanjali"
+        ], answer: 1, explain: "Arthashastra is attributed to Kautilya, also known as Chanakya or Vishnugupta." },
+
+      { id: "q13", tag: "Economy", q: "'Repo rate' refers to", options: [
+          "Rate at which RBI lends short-term funds to banks",
+          "Rate at which banks borrow from public",
+          "Rate at which banks lend to RBI",
+          "Long-term corporate borrowing rate"
+        ], answer: 0, explain: "Repo rate is the policy rate at which RBI lends to commercial banks against securities." },
+
+      { id: "q14", tag: "Aptitude", q: "The HCF of 24 and 36 is", options: [
+          "6",
+          "12",
+          "18",
+          "8"
+        ], answer: 1, explain: "24=2^3×3, 36=2^2×3^2 → common = 2^2×3 = 12." },
+
+      { id: "q15", tag: "Geography", q: "Black soils (Regur) are ideal for which crop?", options: [
+          "Tea",
+          "Wheat",
+          "Cotton",
+          "Rice"
+        ], answer: 2, explain: "Black cotton soils retain moisture and are well-suited for cotton cultivation." },
+
+      { id: "q16", tag: "Polity", q: "Which Schedule of the Constitution deals with the allocation of seats in the Rajya Sabha?", options: [
+          "Fourth Schedule",
+          "Seventh Schedule",
+          "Eighth Schedule",
+          "Ninth Schedule"
+        ], answer: 0, explain: "The Fourth Schedule allocates seats in the Council of States (Rajya Sabha)." },
+
+      { id: "q17", tag: "History", q: "The Swadeshi Movement in Tamil Nadu was notably led by", options: [
+          "C. Rajagopalachari and V.O. Chidambaram Pillai",
+          "Periyar E.V. Ramasamy and K. Kamaraj",
+          "Subramania Bharati and M.G.R.",
+          "Annie Besant and Sarojini Naidu"
+        ], answer: 0, explain: "VOC and Rajaji played key roles in Swadeshi activities including the Swadeshi Steam Navigation Company." },
+
+      { id: "q18", tag: "Economy", q: "Primary sector in national income accounting refers to", options: [
+          "Manufacturing and construction",
+          "Agriculture, forestry, fishing, mining",
+          "Trade, transport, communication",
+          "IT and financial services"
+        ], answer: 1, explain: "Primary sector involves extraction and production of natural resources." },
+
+      { id: "q19", tag: "Aptitude", q: "A polygon has interior angles summing to 1800°. How many sides does it have?", options: [
+          "8",
+          "10",
+          "12",
+          "14"
+        ], answer: 2, explain: "Sum = (n−2)×180 = 1800 → n−2=10 → n=12." },
+
+      { id: "q20", tag: "Geography", q: "The river that forms the Hogenakkal Falls is", options: [
+          "Vaigai",
+          "Bhavani",
+          "Cauvery (Kaveri)",
+          "Noyyal"
+        ], answer: 2, explain: "Hogenakkal Falls in Dharmapuri district is on the Cauvery River." },
+    ];
+
+    const quizEl = document.getElementById('quiz');
+    const scoreEl = document.getElementById('score');
+    const checkBtn = document.getElementById('checkBtn');
+    const showExplainBtn = document.getElementById('showExplainBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function render() {
+      quizEl.innerHTML = data.map((item, idx) => {
+        const name = item.id;
+        const opts = item.options.map((opt, i) => {
+          const optId = `${name}_${i}`;
+          return `
+            <label class="option" for="${optId}">
+              <input type="radio" name="${name}" id="${optId}" value="${i}" />
+              <div>
+                <div><strong>${String.fromCharCode(65+i)}.</strong> ${opt}</div>
+                <div class="tag">${item.tag}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+        return `
+          <div class="question" id="${name}">
+            <div class="qid">Question ${idx+1}</div>
+            <div class="qtext">${item.q}</div>
+            <div class="options">${opts}</div>
+            <div class="explanation" id="${name}_exp">Explanation: ${item.explain}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function computeScore(showMarking = true) {
+      let score = 0;
+      data.forEach(item => {
+        const qDiv = document.getElementById(item.id);
+        const chosen = qDiv.querySelector(`input[name="${item.id}"]:checked`);
+        const options = [...qDiv.querySelectorAll('.option')];
+        options.forEach(o => o.classList.remove('correct', 'wrong'));
+        if (chosen) {
+          const val = parseInt(chosen.value, 10);
+          if (val === item.answer) {
+            score += 1;
+            if (showMarking) chosen.closest('.option').classList.add('correct');
+          } else {
+            if (showMarking) {
+              chosen.closest('.option').classList.add('wrong');
+              // also mark the correct one for clarity
+              const correct = qDiv.querySelector(`input[value="${item.answer}"]`);
+              if (correct) correct.closest('.option').classList.add('correct');
+            }
+          }
+        } else if (showMarking) {
+          // If unanswered, still highlight the correct option lightly
+          const correct = qDiv.querySelector(`input[value="${item.answer}"]`);
+          if (correct) correct.closest('.option').classList.add('correct');
+        }
+      });
+      scoreEl.textContent = `Score: ${score} / ${data.length}`;
+    }
+
+    function toggleExplanations() {
+      document.querySelectorAll('.explanation').forEach(x => x.classList.toggle('show'));
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+      document.querySelectorAll('.explanation').forEach(x => x.classList.remove('show'));
+      scoreEl.textContent = `Score: 0 / ${data.length}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    checkBtn.addEventListener('click', () => computeScore(true));
+    showExplainBtn.addEventListener('click', toggleExplanations);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    render();
+  </script></body>
+</html>
